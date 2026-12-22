@@ -16,7 +16,7 @@ Made by: Shawn Olson
 - Builds linear, radial, angular, diamond and mesh gradients, with CSS to copy.
 - Keeps named palettes and exports them as CSS variables, design tokens, Adobe swatch files (.ase) and PDF.
 - Shows a print-side view: CMYK from the Mac's color management, and the closest match in swatch books loaded from .acb, .ase or CSV files.
-- Keeps Mac and iPhone in step through the user's own iCloud Drive. No account, and no server of ours.
+- Keeps Mac and iPhone in step directly over the local Wi-Fi after a one-time pairing code. No account, no cloud, and no server of ours.
 
 ## Requirements and price
 
@@ -53,4 +53,4 @@ Yes. It builds linear, radial, angular, diamond and mesh gradients from the colo
 Yes. Every color shows its contrast against white and black, graded to WCAG AA and AAA for normal and large text.
 
 ### Do I need an account, and where are my colors kept?
-There is no account and nothing to sign up for. Your colors stay on your devices, the Mac and iPhone keep in step through your own iCloud Drive, and the apps don’t talk to a server of ours.
+There is no account and nothing to sign up for. Your colors stay on your devices. The Mac and iPhone pair once with a code and then keep in step directly over your Wi-Fi, with no cloud and no server in between.
