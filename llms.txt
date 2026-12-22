@@ -2,7 +2,7 @@
 
 > Swatch Monster is a color picker and palette tool for designers. It runs in the Mac menu bar, with a companion app for iPhone. The Mac app is free. The iPhone app is a one-time purchase of $14.95. Neither is available to download yet.
 
-Website: https://olson-reqless.github.io/swatchmonster/
+Website: https://swatchmonster.com/
 Made by: Shawn Olson
 
 ## What it does
