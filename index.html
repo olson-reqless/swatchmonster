@@ -362,7 +362,15 @@ pre .dot { display: inline-block; width: .8em; height: .8em; border-radius: 3px;
 .sheet { border-radius: 14px; border: 1px solid var(--line); overflow: hidden; background: #fff; }
 
 /* Print */
-.print-card { max-width: 380px; margin: 0 auto; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); transform: rotate(-2.5deg); }
+.print-stack { position: relative; max-width: 320px; margin: 0 auto; padding: 28px 0; }
+.print-card { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); transform: rotate(-2.5deg); position: relative; }
+.print-card.back { position: absolute; inset: 28px 0; transform-origin: 50% 85%; }
+.print-card.b1 { transform: translate(-19%, 2%) rotate(-13deg); }
+.print-card.b2 { transform: translate(-7%, -2%) rotate(-7deg); }
+.print-card.b3 { transform: translate(13%, 0) rotate(7deg); }
+#print { overflow-x: clip; }
+.print-card img { display: block; width: 100%; height: auto; }
+@media (max-width: 560px) { .print-stack { max-width: 62%; } }
 
 /* iPhone row */
 .center { text-align: center; max-width: 760px; margin: 0 auto; }
@@ -898,7 +906,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
 <section class="feature" id="print">
   <div class="wrap split flip">
     <div class="reveal">
-      <div class="print-card"><img src="assets/swatch-card.png" width="920" height="1240" loading="lazy" alt="A swatch card for a hot pink color named Hot Pink, listing its hex code, RGB, HSL, LAB and CMYK values and its contrast on white and black."></div>
+      <div class="print-stack">
+        <div class="print-card back b1"><img src="assets/swatch-card-static.png" width="920" height="1240" loading="lazy" alt=""></div>
+        <div class="print-card back b3"><img src="assets/swatch-card-volt.png" width="920" height="1240" loading="lazy" alt=""></div>
+        <div class="print-card back b2"><img src="assets/swatch-card-violet.png" width="920" height="1240" loading="lazy" alt=""></div>
+        <div class="print-card"><img src="assets/swatch-card.png" width="920" height="1240" loading="lazy" alt="A swatch card for a hot pink color named Hot Pink, listing its hex code, RGB, HSL, LAB and CMYK values and its contrast on white and black."></div>
+      </div>
     </div>
     <div class="reveal">
       <span class="num" aria-hidden="true">08</span>
