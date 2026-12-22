@@ -3,10 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swatch Monster: the color sidekick for designers, on Mac and iPhone</title>
-<meta name="description" content="Pick any pixel on screen or pull a palette from a photo. Get exact values, real color names, contrast, pairings and print references, then hand palettes off to Adobe apps, CSS, design tokens and PDF.">
-<meta property="og:title" content="Swatch Monster">
+<title>Swatch Monster: color picker and palette tool for Mac and iPhone</title>
+<meta name="description" content="A color picker for designers, in the Mac menu bar and on iPhone. Pick any pixel or pull a palette from a photo, with names, contrast, gradients and exports.">
+<!-- Link previews. The image is drawn by tools/makeshare.swift. Share images need a
+     full address, so update these URLs if the site moves to its own domain. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Swatch Monster">
+<meta property="og:url" content="https://olson-reqless.github.io/swatchmonster/">
+<meta property="og:title" content="Swatch Monster: every color you see, ready to use">
 <meta property="og:description" content="The color sidekick for designers, on Mac and iPhone.">
+<meta property="og:image" content="https://olson-reqless.github.io/swatchmonster/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Swatch Monster color panel on Mac and a palette on iPhone, beside the words: Every color you see, ready to use.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swatch Monster: every color you see, ready to use">
+<meta name="twitter:description" content="The color sidekick for designers, on Mac and iPhone.">
+<meta name="twitter:image" content="https://olson-reqless.github.io/swatchmonster/assets/share.png">
+<link rel="canonical" href="https://olson-reqless.github.io/swatchmonster/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Shawn Olson">
+<meta name="application-name" content="Swatch Monster">
+<!-- Structured data for search engines and AI answer tools. The questions here repeat the
+     Questions section word for word; change both together. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "Swatch Monster",
+   "url": "https://olson-reqless.github.io/swatchmonster/",
+   "description": "Swatch Monster is a color picker for designers, in the Mac menu bar and on iPhone. Pick any pixel or pull a palette from a photo, then get values, color names, contrast, pairings, gradients and print references.",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Swatch Monster for Mac",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "macOS 14 or later",
+   "description": "A free menu bar color picker for Mac. Pick any pixel on screen and get exact values, a color name, contrast grades, pairings, palettes, gradients and print references.",
+   "url": "https://olson-reqless.github.io/swatchmonster/",
+   "image": "https://olson-reqless.github.io/swatchmonster/assets/share.png",
+   "author": {
+    "@type": "Person",
+    "name": "Shawn Olson"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Swatch Monster for iPhone",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "iOS 17 or later",
+   "description": "The iPhone companion to Swatch Monster. Pull a palette from any photo, build palettes and gradients on the go, and keep them in step with the Mac through iCloud Drive.",
+   "url": "https://olson-reqless.github.io/swatchmonster/",
+   "image": "https://olson-reqless.github.io/swatchmonster/assets/share.png",
+   "author": {
+    "@type": "Person",
+    "name": "Shawn Olson"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "14.95",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Swatch Monster?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Swatch Monster is a color picker for designers. It lives in the Mac menu bar, with a companion app for iPhone. Pick any pixel on screen or pull a palette from a photo, and it gives you exact values, a real color name, contrast grades, pairings and print references."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does Swatch Monster cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Mac app is free, with nothing locked. The iPhone companion is a one-time purchase of $14.95. There is no subscription."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I download it yet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Neither the Mac app nor the iPhone app is available to download at the moment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it run on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Mac app needs macOS 14 or later on Apple Silicon. The iPhone app needs iOS 17 or later."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which color formats does it give me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hex, RGB, HSL and CMYK, plus ready-made code for SwiftUI, AppKit and UIKit. You choose a default format, and any of the others copies with a click."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get a palette out of a photo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open a photo and Swatch Monster suggests a palette from its main colors. On iPhone, five dots sit on the photo. Drag each one to the color you want, then save them all at once."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can I export a palette as?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CSS variables, design tokens, Adobe swatch files (.ase) and a PDF sheet. Single colors can also be copied as a swatch card, or saved as a PNG or vector PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it make gradients?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It builds linear, radial, angular, diamond and mesh gradients from the colors of a palette, blended so the middle stays vivid, with CSS ready to copy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it check color contrast for accessibility?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Every color shows its contrast against white and black, graded to WCAG AA and AAA for normal and large text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need an account, and where are my colors kept?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no account and nothing to sign up for. Your colors stay on your devices, the Mac and iPhone keep in step through your own iCloud Drive, and the apps don’t talk to a server of ours."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/icon.png">
 <script>document.documentElement.classList.add('js')</script>
@@ -230,6 +384,10 @@ pre .dot { display: inline-block; width: .8em; height: .8em; border-radius: 3px;
 .grid div { background: var(--bg); padding: 26px 24px 28px; }
 .grid b { display: block; font: 600 1.55rem var(--sans); letter-spacing: -.03em; margin-bottom: 8px; }
 .grid p { font-size: .93rem; color: var(--muted); }
+.faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 22px; overflow: hidden; margin-top: 48px; }
+.faq div { background: var(--bg); padding: 28px 28px 30px; }
+.faq h3 { font: 600 1.12rem var(--sans); letter-spacing: -.02em; margin: 0 0 10px; }
+.faq p { font-size: .97rem; color: var(--muted); }
 @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
 
@@ -512,7 +670,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
     </div>
     <div class="menubar reveal">
       <div class="popover">
-        <picture><source srcset="assets/panel-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/panel.png" width="680" height="1540" loading="lazy" alt="The Swatch Monster menu-bar panel showing a coral color, its contrast on white and black, its closest name, pairings, a tone ramp and recent picks."></picture>
+        <picture><source srcset="assets/panel-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/panel.png" width="680" height="1712" loading="lazy" alt="The Swatch Monster menu-bar panel showing a hot pink color, its contrast on white and black, its closest name, pairings, a tone ramp, pinned colors and recent picks."></picture>
       </div>
     </div>
   </div>
@@ -523,10 +681,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
     <div class="card reveal">
       <span class="live">Live: drag the dots</span>
       <div class="photo" id="photoBox">
-        <img id="photoImg" src="assets/studio.jpg" width="900" height="1200" alt="A still life of a terracotta arch, a blush disc, a sage arch, a dark column and an ochre sphere against a cream wall.">
+        <img id="photoImg" src="assets/studio.jpg" width="900" height="1200" alt="A still life of a hot pink arch, a cyan disc, a lime arch, a green column and an orange sphere against a violet wall.">
       </div>
       <div class="found" id="found" role="group" aria-label="The five colors under the dots. Select one to use it as the page color."></div>
-      <p class="names">The app suggested <span>Painted Rock</span> <span>Leaf Pile</span> <span>Zest</span></p>
+      <p class="names">The app suggested <span>Block Party</span> <span>Paradise</span> <span>Greenhouse</span></p>
     </div>
     <div class="reveal">
       <span class="num" aria-hidden="true">02</span>
@@ -535,7 +693,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
       <p class="lede">On iPhone, any photo or screenshot opens with five colors already found. Each one is a dot you can drag to the exact spot you meant.</p>
       <ul class="points">
         <li><strong>Five to start.</strong> The main colors are picked for you and spread across the picture, so you begin with a palette instead of a blank.</li>
-        <li><strong>Names with a mood.</strong> Palette names are suggested from the feel of the colors, like Painted Rock or Open Ocean. Shuffle for more.</li>
+        <li><strong>Names with a mood.</strong> Palette names are suggested from the feel of the colors, like Block Party or Open Ocean. Shuffle for more.</li>
         <li><strong>The photo stays with it.</strong> Come back next week, open the palette, and move a dot. The reference is still there.</li>
       </ul>
       <p class="note">This demo runs in your browser on an illustration made for this page. Select a color under it to restyle the page.</p>
@@ -680,7 +838,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
       </ul>
       <div class="window" style="margin-top:34px">
         <div class="bar"><i></i><i></i><i></i><span>Swatch Monster</span></div>
-        <picture><source srcset="assets/library-palettes-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/library-palettes.png" width="1240" height="1040" loading="lazy" alt="The Palettes tab on Mac: six palettes in a sidebar, and the Tidewater Coffee palette open with five named colors, each with edit, copy and more buttons."></picture>
+        <picture><source srcset="assets/library-palettes-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/library-palettes.png" width="1240" height="1040" loading="lazy" alt="The Palettes tab on Mac: six palettes in a sidebar, and the Voltage Records palette open with five named colors, each with edit, copy and more buttons."></picture>
       </div>
     </div>
     <div class="reveal">
@@ -690,34 +848,34 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
         <button role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1" type="button">PDF sheet</button>
       </div>
       <div role="tabpanel" id="panel-css" aria-labelledby="tab-css" tabindex="0">
-<pre><code>/* Tidewater Coffee */
+<pre><code>/* Voltage Records */
 :root {
-  <span class="dot" style="background:#0f4c5c"></span>--tidewater-coffee-deep-teal: #0f4c5c;
-  <span class="dot" style="background:#e4572e"></span>--tidewater-coffee-coral: #e4572e;
-  <span class="dot" style="background:#e8d8c3"></span>--tidewater-coffee-sand: #e8d8c3;
-  <span class="dot" style="background:#1f2430"></span>--tidewater-coffee-ink: #1f2430;
-  <span class="dot" style="background:#f6f4ee"></span>--tidewater-coffee-foam: #f6f4ee;
+  <span class="dot" style="background:#ff2e93"></span>--voltage-records-hot-pink: #ff2e93;
+  <span class="dot" style="background:#5b2bff"></span>--voltage-records-ultraviolet: #5b2bff;
+  <span class="dot" style="background:#c6ff00"></span>--voltage-records-volt: #c6ff00;
+  <span class="dot" style="background:#00e5ff"></span>--voltage-records-static: #00e5ff;
+  <span class="dot" style="background:#0d0b1a"></span>--voltage-records-blackout: #0d0b1a;
 }</code></pre>
       </div>
       <div role="tabpanel" id="panel-tokens" aria-labelledby="tab-tokens" tabindex="0" hidden>
 <pre><code>{
-  "tidewater-coffee" : {
-    "$description" : "Tidewater Coffee",
+  "voltage-records" : {
+    "$description" : "Voltage Records",
     "$type" : "color",
-    "coral" : {
-      "$description" : "Coral",
+    "hot-pink" : {
+      "$description" : "Hot Pink",
       "$value" : {
         "colorSpace" : "srgb",
-        "components" : [ 0.8941, 0.3412, 0.1804 ],
-        "hex" : "#e4572e"
+        "components" : [ 1, 0.1804, 0.5765 ],
+        "hex" : "#ff2e93"
       }
     },
-    "deep-teal" : {
-      "$description" : "Deep Teal",
+    "ultraviolet" : {
+      "$description" : "Ultraviolet",
       "$value" : {
         "colorSpace" : "srgb",
-        "components" : [ 0.0588, 0.298, 0.3608 ],
-        "hex" : "#0f4c5c"
+        "components" : [ 0.3569, 0.1686, 1 ],
+        "hex" : "#5b2bff"
       }
     }
   }
@@ -725,9 +883,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
         <p class="note">Shortened to two of the five colors. Line breaks in the number lists are tidied for this page.</p>
       </div>
       <div role="tabpanel" id="panel-pdf" aria-labelledby="tab-pdf" tabindex="0" hidden>
-        <div class="sheet"><img src="assets/palette-sheet.png" width="1082" height="1400" loading="lazy" alt="A PDF sheet titled Tidewater Coffee with five color chips, each labelled with its name, hex code, RGB and CMYK values."></div>
+        <div class="sheet"><img src="assets/palette-sheet.png" width="1082" height="1400" loading="lazy" alt="A PDF sheet titled Voltage Records with five color chips, each labelled with its name, hex code, RGB and CMYK values."></div>
       </div>
-      <p class="note">These are real exports of the Tidewater Coffee palette.</p>
+      <p class="note">These are real exports of the Voltage Records palette.</p>
       <h3 style="margin-top:38px">Change a color without starting over</h3>
       <p class="muted" style="margin-top:6px">Open any color in a palette on the Mac and retype it, pick a new one, or shift its tint and saturation. It keeps its name and its place.</p>
       <div class="inset">
@@ -740,7 +898,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
 <section class="feature" id="print">
   <div class="wrap split flip">
     <div class="reveal">
-      <div class="print-card"><img src="assets/swatch-card.png" width="920" height="1240" loading="lazy" alt="A swatch card for a coral color named Coral, listing its hex code, RGB, HSL, LAB and CMYK values and its contrast on white and black."></div>
+      <div class="print-card"><img src="assets/swatch-card.png" width="920" height="1240" loading="lazy" alt="A swatch card for a hot pink color named Hot Pink, listing its hex code, RGB, HSL, LAB and CMYK values and its contrast on white and black."></div>
     </div>
     <div class="reveal">
       <span class="num" aria-hidden="true">08</span>
@@ -771,15 +929,15 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
         <figcaption><h3>Five dots on any photo</h3><p>Drag each one where you want it, then save them all at once.</p></figcaption>
       </figure>
       <figure class="reveal">
-        <div class="phone"><picture><source srcset="assets/iphone-photo-dark.jpg" media="(prefers-color-scheme: dark)"><img src="assets/iphone-photo.jpg" width="616" height="1340" loading="lazy" alt="The Palette from Photo screen on iPhone, named Painted Rock, with suggested names Painted Rock, Zest and Leaf Pile and a Save 5 Colors button."></picture></div>
+        <div class="phone"><picture><source srcset="assets/iphone-photo-dark.jpg" media="(prefers-color-scheme: dark)"><img src="assets/iphone-photo.jpg" width="616" height="1340" loading="lazy" alt="The Palette from Photo screen on iPhone, named Block Party, with suggested names Block Party, Paradise and Greenhouse and a Save 5 Colors button."></picture></div>
         <figcaption><h3>A name with a mood</h3><p>Suggested from the feel of the colors, not a list of hex codes.</p></figcaption>
       </figure>
       <figure class="reveal">
-        <div class="phone"><picture><source srcset="assets/iphone-palette-dark.jpg" media="(prefers-color-scheme: dark)"><img src="assets/iphone-palette.jpg" width="616" height="1340" loading="lazy" alt="The Painted Rock palette on iPhone: its source picture with a ring on each color and a Move Colors button, above five named colors with hex codes."></picture></div>
+        <div class="phone"><picture><source srcset="assets/iphone-palette-dark.jpg" media="(prefers-color-scheme: dark)"><img src="assets/iphone-palette.jpg" width="616" height="1340" loading="lazy" alt="The Block Party palette on iPhone: its source picture with a ring on each color and a Move Colors button, above five named colors with hex codes."></picture></div>
         <figcaption><h3>The reference stays</h3><p>The photo is kept with the palette, so any color can be moved later.</p></figcaption>
       </figure>
       <figure class="reveal">
-        <div class="phone"><picture><source srcset="assets/iphone-color-dark.jpg" media="(prefers-color-scheme: dark)"><img src="assets/iphone-color.jpg" width="616" height="1340" loading="lazy" alt="A color’s detail screen on iPhone showing the hex code C2613F, its closest name, and Tint and Saturation sliders."></picture></div>
+        <div class="phone"><picture><source srcset="assets/iphone-color-dark.jpg" media="(prefers-color-scheme: dark)"><img src="assets/iphone-color.jpg" width="616" height="1340" loading="lazy" alt="A color’s detail screen on iPhone showing the hex code FF399B, its closest name, and Tint and Saturation sliders."></picture></div>
         <figcaption><h3>Adjust on the go</h3><p>Names, contrast, tints and saturation, and every format one tap away.</p></figcaption>
       </figure>
     </div>
@@ -809,6 +967,28 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
       <div><b>Light and dark</b><p>Both apps follow your system, and the iPhone app can be set by hand.</p></div>
       <div><b>No account</b><p>Nothing to sign up for. The apps don’t talk to a server of ours.</p></div>
       <div><b>5 gradient types</b><p>Linear, radial, angular, diamond and mesh, each with CSS ready to copy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="questions">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="num" aria-hidden="true">11</span>
+      <p class="eyebrow"><b>Questions</b></p>
+      <h2>Asked <em>and answered.</em></h2>
+    </div>
+    <div class="faq reveal">
+      <div><h3>What is Swatch Monster?</h3><p>Swatch Monster is a color picker for designers. It lives in the Mac menu bar, with a companion app for iPhone. Pick any pixel on screen or pull a palette from a photo, and it gives you exact values, a real color name, contrast grades, pairings and print references.</p></div>
+      <div><h3>How much does Swatch Monster cost?</h3><p>The Mac app is free, with nothing locked. The iPhone companion is a one-time purchase of $14.95. There is no subscription.</p></div>
+      <div><h3>Can I download it yet?</h3><p>Not yet. Neither the Mac app nor the iPhone app is available to download at the moment.</p></div>
+      <div><h3>What does it run on?</h3><p>The Mac app needs macOS 14 or later on Apple Silicon. The iPhone app needs iOS 17 or later.</p></div>
+      <div><h3>Which color formats does it give me?</h3><p>Hex, RGB, HSL and CMYK, plus ready-made code for SwiftUI, AppKit and UIKit. You choose a default format, and any of the others copies with a click.</p></div>
+      <div><h3>How do I get a palette out of a photo?</h3><p>Open a photo and Swatch Monster suggests a palette from its main colors. On iPhone, five dots sit on the photo. Drag each one to the color you want, then save them all at once.</p></div>
+      <div><h3>What can I export a palette as?</h3><p>CSS variables, design tokens, Adobe swatch files (.ase) and a PDF sheet. Single colors can also be copied as a swatch card, or saved as a PNG or vector PDF.</p></div>
+      <div><h3>Does it make gradients?</h3><p>Yes. It builds linear, radial, angular, diamond and mesh gradients from the colors of a palette, blended so the middle stays vivid, with CSS ready to copy.</p></div>
+      <div><h3>Does it check color contrast for accessibility?</h3><p>Yes. Every color shows its contrast against white and black, graded to WCAG AA and AAA for normal and large text.</p></div>
+      <div><h3>Do I need an account, and where are my colors kept?</h3><p>There is no account and nothing to sign up for. Your colors stay on your devices, the Mac and iPhone keep in step through your own iCloud Drive, and the apps don’t talk to a server of ours.</p></div>
     </div>
   </div>
 </section>
@@ -1000,7 +1180,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
     const pp = $('phPairs'); pp.textContent = '';
     [color, rotated(color, 180), rotated(color, 120), rotated(color, 240), rotated(color, 30)].forEach(x => pp.appendChild(swatch(x)));
   }
-  recent.push('#5b2bff', '#c6ff00', '#00e5ff', '#ff5a00', '#00d68f', '#0f4c5c', '#e8d8c3');
+  recent.push('#5b2bff', '#c6ff00', '#00e5ff', '#ff5a00', '#00d68f', '#ffe600', '#b14cff');
   fetch('assets/names.txt').then(r => r.ok ? r.text() : '').then(t => {
     if (!t) return;
     NAMES = t.split('\n').map(line => { const [l, a, b] = lab(parseHex(line.slice(0, 6))); return { n: line.slice(6), l, a, b }; });
@@ -1164,7 +1344,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
   // ---- Photo demo: five dots that read the color under them ----
   const box = $('photoBox'), img = $('photoImg'), found = $('found');
   // Where the app put them on this picture, and what it read there.
-  const nodes = [[.588, .495, '#e4d8c7'], [.712, .275, '#e7b9a3'], [.326, .514, '#c2613f'], [.773, .802, '#8e9b79'], [.476, .772, '#deb05a']]
+  const nodes = [[.181, .138, '#7a53fc'], [.454, .774, '#ff7525'], [.333, .49, '#ff399b'], [.628, .61, '#cdfb1f'], [.696, .274, '#1be0f8']]
     .map(([x, y, hex]) => ({ x, y, c: parseHex(hex) }));
   let pixels = null;
   const CW = 300, CH = 400;
@@ -1225,12 +1405,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
 
   // ---- Palette wall ----
   const PALETTES = [
-    ['Painted Rock', [['e4d8c7', 'Canvas'], ['e7b9a3', 'Blush Clay'], ['c2613f', 'Terracotta'], ['8e9b79', 'Sage'], ['deb05a', 'Ochre']]],
-    ['Tidewater Coffee', [['0f4c5c', 'Deep Teal'], ['e4572e', 'Coral'], ['e8d8c3', 'Sand'], ['1f2430', 'Ink'], ['f6f4ee', 'Foam']]],
-    ['Night Swim', [['0d1b3e', 'Deep End'], ['1f5fd6', 'Pool Tile'], ['6fd6e6', 'Chlorine'], ['f5f0e3', 'Towel'], ['ff7a59', 'Float']]],
-    ['Riso Club', [['ff48b0', 'Fluo Pink'], ['3d5588', 'Federal Blue'], ['ffb511', 'Sunflower'], ['82d8d5', 'Mint'], ['1c1b1a', 'Black']]],
-    ['Matcha Bar', [['47633c', 'Ceremonial'], ['8fae6b', 'Whisk'], ['dfe8c8', 'Froth'], ['f5efe2', 'Oat'], ['b07a4f', 'Hojicha']]],
-    ['Gallery Wall', [['f4f2ee', 'Plaster'], ['d9d3c7', 'Linen'], ['a39c90', 'Putty'], ['4b4742', 'Graphite'], ['181716', 'Frame']]],
+    ['Block Party', [['7a53fc', 'Venetian Nights'], ['ff7525', 'Royal Oranje'], ['ff399b', 'Knockout Pink'], ['cdfb1f', 'Lime Yellow'], ['1be0f8', 'Blue Dacnis']]],
+    ['Voltage Records', [['ff2e93', 'Hot Pink'], ['5b2bff', 'Ultraviolet'], ['c6ff00', 'Volt'], ['00e5ff', 'Static'], ['0d0b1a', 'Blackout']]],
+    ['Citrus Soda', [['ff5a00', 'Orange Crush'], ['ffb300', 'Mango'], ['ffe600', 'Lemon'], ['c6ff00', 'Lime'], ['fff7e0', 'Fizz']]],
+    ['Jelly Shoes', [['ff2e93', 'Bubblegum'], ['ff7ac8', 'Jelly'], ['b14cff', 'Grape'], ['5b2bff', 'Indigo Pop'], ['00e5ff', 'Pool']]],
+    ['Laser Tag', [['0d0b1a', 'Blackout'], ['5b2bff', 'Beam'], ['00e5ff', 'Laser'], ['00d68f', 'Glow'], ['c6ff00', 'Target']]],
+    ['Acid Garden', [['00d68f', 'Fern'], ['c6ff00', 'Sprout'], ['ffe600', 'Pollen'], ['ff2e93', 'Petal'], ['1a0a3d', 'Soil']]],
   ];
   for (const [name, colors] of PALETTES) {
     const row = document.createElement('div'), h = document.createElement('h3');

@@ -1,0 +1,56 @@
+# Swatch Monster
+
+> Swatch Monster is a color picker and palette tool for designers. It runs in the Mac menu bar, with a companion app for iPhone. The Mac app is free. The iPhone app is a one-time purchase of $14.95. Neither is available to download yet.
+
+Website: https://olson-reqless.github.io/swatchmonster/
+Made by: Shawn Olson
+
+## What it does
+
+- Picks any pixel on screen with a magnifier, from one keyboard shortcut.
+- Pulls a palette out of a photo, on Mac and iPhone.
+- Gives each color as hex, RGB, HSL and CMYK, and as code for SwiftUI, AppKit and UIKit.
+- Names each color with the closest match from 31,914 color names.
+- Grades contrast against white and black to WCAG AA and AAA.
+- Adjusts tint and saturation, and suggests colors that pair well.
+- Builds linear, radial, angular, diamond and mesh gradients, with CSS to copy.
+- Keeps named palettes and exports them as CSS variables, design tokens, Adobe swatch files (.ase) and PDF.
+- Shows a print-side view: CMYK from the Mac's color management, and the closest match in swatch books loaded from .acb, .ase or CSV files.
+- Keeps Mac and iPhone in step through the user's own iCloud Drive. No account, and no server of ours.
+
+## Requirements and price
+
+- Mac: macOS 14 or later on Apple Silicon. Free.
+- iPhone: iOS 17 or later. $14.95, one-time purchase, no subscription.
+
+## Questions
+
+### What is Swatch Monster?
+Swatch Monster is a color picker for designers. It lives in the Mac menu bar, with a companion app for iPhone. Pick any pixel on screen or pull a palette from a photo, and it gives you exact values, a real color name, contrast grades, pairings and print references.
+
+### How much does Swatch Monster cost?
+The Mac app is free, with nothing locked. The iPhone companion is a one-time purchase of $14.95. There is no subscription.
+
+### Can I download it yet?
+Not yet. Neither the Mac app nor the iPhone app is available to download at the moment.
+
+### What does it run on?
+The Mac app needs macOS 14 or later on Apple Silicon. The iPhone app needs iOS 17 or later.
+
+### Which color formats does it give me?
+Hex, RGB, HSL and CMYK, plus ready-made code for SwiftUI, AppKit and UIKit. You choose a default format, and any of the others copies with a click.
+
+### How do I get a palette out of a photo?
+Open a photo and Swatch Monster suggests a palette from its main colors. On iPhone, five dots sit on the photo. Drag each one to the color you want, then save them all at once.
+
+### What can I export a palette as?
+CSS variables, design tokens, Adobe swatch files (.ase) and a PDF sheet. Single colors can also be copied as a swatch card, or saved as a PNG or vector PDF.
+
+### Does it make gradients?
+Yes. It builds linear, radial, angular, diamond and mesh gradients from the colors of a palette, blended so the middle stays vivid, with CSS ready to copy.
+
+### Does it check color contrast for accessibility?
+Yes. Every color shows its contrast against white and black, graded to WCAG AA and AAA for normal and large text.
+
+### Do I need an account, and where are my colors kept?
+There is no account and nothing to sign up for. Your colors stay on your devices, the Mac and iPhone keep in step through your own iCloud Drive, and the apps don’t talk to a server of ours.

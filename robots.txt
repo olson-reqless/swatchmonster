@@ -1,0 +1,5 @@
+# Everyone is welcome, including AI search and answer tools.
+User-agent: *
+Allow: /
+
+Sitemap: https://olson-reqless.github.io/swatchmonster/sitemap.xml
