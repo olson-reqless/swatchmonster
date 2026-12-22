@@ -363,13 +363,17 @@ pre .dot { display: inline-block; width: .8em; height: .8em; border-radius: 3px;
 
 /* Print */
 .print-stack { position: relative; max-width: 320px; margin: 0 auto; padding: 28px 0; }
-.print-card { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); transform: rotate(-2.5deg); position: relative; }
-.print-card.back { position: absolute; inset: 28px 0; transform-origin: 50% 85%; }
-.print-card.b1 { transform: translate(-19%, 2%) rotate(-13deg); }
-.print-card.b2 { transform: translate(-7%, -2%) rotate(-7deg); }
-.print-card.b3 { transform: translate(13%, 0) rotate(7deg); }
-#print { overflow-x: clip; }
+.print-stack::before { content: ""; display: block; aspect-ratio: 920 / 1240; }
+.print-card { position: absolute; inset: 28px 0; display: block; padding: 0; background: none; font: inherit; color: inherit; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); transform-origin: 50% 85%; cursor: pointer; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.print-card.s0 { transform: rotate(-2.5deg); z-index: 4; cursor: default; }
+.print-card.s1 { transform: translate(-7%, -2%) rotate(-7deg); z-index: 3; }
+.print-card.s2 { transform: translate(13%, 0) rotate(7deg); z-index: 2; }
+.print-card.s3 { transform: translate(-19%, 2%) rotate(-13deg); z-index: 1; }
+.print-card:not(.s0):hover { filter: brightness(1.06); }
+.print-card:focus-visible { outline: 2px solid var(--accent, #ff2e93); outline-offset: 3px; }
 .print-card img { display: block; width: 100%; height: auto; }
+#print { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { .print-card { transition: none; } }
 @media (max-width: 560px) { .print-stack { max-width: 62%; } }
 
 /* iPhone row */
@@ -906,11 +910,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
 <section class="feature" id="print">
   <div class="wrap split flip">
     <div class="reveal">
-      <div class="print-stack">
-        <div class="print-card back b1"><img src="assets/swatch-card-static.png" width="920" height="1240" loading="lazy" alt=""></div>
-        <div class="print-card back b3"><img src="assets/swatch-card-volt.png" width="920" height="1240" loading="lazy" alt=""></div>
-        <div class="print-card back b2"><img src="assets/swatch-card-violet.png" width="920" height="1240" loading="lazy" alt=""></div>
-        <div class="print-card"><img src="assets/swatch-card.png" width="920" height="1240" loading="lazy" alt="A swatch card for a hot pink color named Hot Pink, listing its hex code, RGB, HSL, LAB and CMYK values and its contrast on white and black."></div>
+      <div class="print-stack" aria-label="Swatch cards. Choose a card to bring it to the front.">
+        <button type="button" class="print-card s3" data-name="Static"><img src="assets/swatch-card-static.png" width="920" height="1240" loading="lazy" alt="A swatch card for a cyan color named Static."></button>
+        <button type="button" class="print-card s2" data-name="Volt"><img src="assets/swatch-card-volt.png" width="920" height="1240" loading="lazy" alt="A swatch card for a lime color named Volt."></button>
+        <button type="button" class="print-card s1" data-name="Ultraviolet"><img src="assets/swatch-card-violet.png" width="920" height="1240" loading="lazy" alt="A swatch card for a violet color named Ultraviolet."></button>
+        <button type="button" class="print-card s0" data-name="Hot Pink"><img src="assets/swatch-card.png" width="920" height="1240" loading="lazy" alt="A swatch card for a hot pink color named Hot Pink, listing its hex code, RGB, HSL, LAB and CMYK values and its contrast on white and black."></button>
       </div>
     </div>
     <div class="reveal">
@@ -1485,6 +1489,26 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
 
   window.__swatch = { parseHex, hexOf, rotated, tinted, saturated, ramp };
   render();
+})();
+
+// Print section: click a card in the stack to bring it to the front. The card
+// that was in front takes the clicked card's place.
+(() => {
+  const cards = [...document.querySelectorAll('.print-card')];
+  const slot = c => [...c.classList].find(n => /^s\d$/.test(n));
+  const label = () => cards.forEach(c => {
+    if (c.classList.contains('s0')) { c.removeAttribute('aria-label'); c.setAttribute('aria-current', 'true'); }
+    else { c.setAttribute('aria-label', 'Bring the ' + c.dataset.name + ' card to the front'); c.removeAttribute('aria-current'); }
+  });
+  cards.forEach(c => c.addEventListener('click', () => {
+    const from = slot(c);
+    if (from === 's0') return;
+    const front = cards.find(x => x.classList.contains('s0'));
+    front.classList.replace('s0', from);
+    c.classList.replace(from, 's0');
+    label();
+  }));
+  label();
 })();
 </script>
 </body>
